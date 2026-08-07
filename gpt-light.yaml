@@ -1,0 +1,87 @@
+# GPT Light — OpenAI ChatGPT/Codex style clean light theme
+name: gpt-light
+label: GPT Light
+description: Clean light mode — OpenAI ChatGPT/Codex style with green accents
+
+palette:
+  background:
+    hex: "#FFFFFF"
+    alpha: 1
+  midground:
+    hex: "#1F1F1F"
+    alpha: 1
+  foreground:
+    hex: "#10A37F"
+    alpha: 1
+  warmGlow: "rgba(16, 163, 127, 0.08)"
+  noiseOpacity: 0
+
+typography:
+  fontSans: '"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+  fontMono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace'
+  fontUrl: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+  baseSize: "16px"
+  lineHeight: "1.6"
+  letterSpacing: "-0.005em"
+
+layout:
+  radius: "0.75rem"
+  density: comfortable
+
+colorOverrides:
+  primary: "#10A37F"
+  primaryForeground: "#FFFFFF"
+  secondary: "#F7F7F8"
+  secondaryForeground: "#1F1F1F"
+  muted: "#F7F7F8"
+  mutedForeground: "#6E6E6E"
+  accent: "#10A37F"
+  accentForeground: "#FFFFFF"
+  destructive: "#DC2626"
+  border: "#E5E5E5"
+  input: "#E5E5E5"
+  ring: "#10A37F"
+  card: "#FFFFFF"
+  cardForeground: "#1F1F1F"
+  popover: "#FFFFFF"
+  popoverForeground: "#1F1F1F"
+
+customCSS: |
+  /* GPT-style rounded message bubbles with subtle shadows */
+  .msg-bubble, [class*="message"], [class*="Message"] {
+    border-radius: 0.75rem !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.03);
+  }
+  /* Cards get soft ChatGPT-panel shadows */
+  .card, [class*="card"], [data-slot="card"] {
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.04);
+    border-color: #E5E5E5 !important;
+  }
+  /* Clean sidebar — flat light gray, minimal border */
+  aside, [class*="sidebar"], [class*="Sidebar"] {
+    border-right: 1px solid #E5E5E5 !important;
+    background: #F9F9F9 !important;
+  }
+  /* High-contrast text */
+  body, main, p, span, h1, h2, h3, h4 {
+    color: #1F1F1F;
+  }
+  /* Subtle OpenAI-green link hover */
+  a:hover { color: #10A37F; }
+  ::selection { background: rgba(16, 163, 127, 0.2); }
+
+  /* Analytics token-series colors — override the default pale-yellow
+     input-token accent for readable contrast on the white canvas. */
+  :root {
+    --series-input-token: #10A37F;
+    --series-output-token: #1F1F1F;
+  }
+
+terminalBackground: "#FFFFFF"
+terminalForeground: "#1F1F1F"
+
+seriesColors:
+  inputTokenAccent: "#10A37F"
+  outputTokenAccent: "#1F1F1F"
+
+swatchColors: ["#FFFFFF", "#10A37F", "#1F1F1F"]
