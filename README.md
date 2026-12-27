@@ -19,8 +19,9 @@ A clean, light-mode dashboard theme for [Hermes Agent](https://github.com/NousRe
 1. Copy the theme file to your Hermes dashboard themes directory:
 
    ```bash
-   # HERMES_HOME is usually ~/.hermes
-   cp gpt-light.yaml $HERMES_HOME/dashboard-themes/gpt-light.yaml
+   themes="${HERMES_HOME:-$HOME/.hermes}/dashboard-themes"
+   mkdir -p "$themes"
+   cp gpt-light.yaml "$themes/"
    ```
 
 2. Activate it:
@@ -43,6 +44,8 @@ A clean, light-mode dashboard theme for [Hermes Agent](https://github.com/NousRe
 | font | Inter, 16px, 1.6 line-height |
 
 ## Notes
+
+- This theme targets the [standalone Hermes web dashboard](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/features/extending-the-dashboard.md). The `fontUrl` field requests Google Fonts. For offline use, omit that field and use the local font fallbacks.
 
 - User themes are loaded automatically from `$HERMES_HOME/dashboard-themes/*.yaml` — no rebuild needed.
 - The theme uses `customCSS` to override the Analytics series colors (`--series-input-token` / `--series-output-token`) for readable contrast on the white canvas.
